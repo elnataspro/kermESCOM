@@ -1,0 +1,22 @@
+<h2>Crear cuenta</h2>
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>Email</label>
+  <input formControlName="email" type="email">
+
+  <label>Contraseña</label>
+  <input formControlName="password" type="password">
+
+  <label>Nombre</label>
+  <input formControlName="name">
+
+  <label>Apellido paterno</label>
+  <input formControlName="paternal">
+
+  <label>Apellido materno</label>
+  <input formControlName="maternal">
+
+  <label>Teléfono</label>
+  <input formControlName="phone" inputmode="numeric" pattern="\d*">
+
+  <button [disabled]="loading || form.invalid">Registrarme</button>
+</form>

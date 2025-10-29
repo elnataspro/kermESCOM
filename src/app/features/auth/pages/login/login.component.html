@@ -1,0 +1,7 @@
+<h2>Iniciar sesión</h2>
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>Email</label><input formControlName="email" type="email">
+  <label>Contraseña</label><input formControlName="password" type="password">
+  <button [disabled]="loading || form.invalid">Entrar</button>
+</form>
+<a routerLink="/auth/register">Crear cuenta</a>

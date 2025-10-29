@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { AuthStore } from './core/auth/auth.store';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +7,6 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'kermescom';
+  constructor(public auth: AuthStore) {}
+  logout() { this.auth.logout(); }
 }

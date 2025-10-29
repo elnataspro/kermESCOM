@@ -1,0 +1,27 @@
+<div class="container">
+  <h2>Solicitar producto</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Nombre completo</label>
+    <input formControlName="requester_name">
+
+    <label>Teléfono</label>
+    <input formControlName="phone_number">
+
+    <label>Cantidad (1 a 5)</label>
+    <input type="number" formControlName="amount" min="1" max="5">
+
+    <label>Entrega</label>
+    <select formControlName="delivery_mode">
+      <option value="pickup">Recoger en el puesto</option>
+      <option value="classroom">Enviar a aula</option>
+    </select>
+
+    <label *ngIf="form.value.delivery_mode === 'classroom'">Aula</label>
+    <input *ngIf="form.value.delivery_mode === 'classroom'" formControlName="classroom">
+
+    <label>Indicaciones</label>
+    <textarea formControlName="directions"></textarea>
+
+    <button [disabled]="sending || form.invalid">Crear ticket</button>
+  </form>
+</div>

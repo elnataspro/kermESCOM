@@ -1,0 +1,7 @@
+<div *ngIf="product" class="container">
+  <img [src]="product.images?.[0]?.url || 'https://via.placeholder.com/600x360?text=Producto'" />
+  <h2>{{ product.name }}</h2>
+  <p class="price">${{ product.price | number:'1.2-2' }}</p>
+  <p>{{ product.description }}</p>
+  <button (click)="abrirTicket()">Solicitar por ticket</button>
+</div>

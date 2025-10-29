@@ -1,0 +1,4 @@
+.container { padding: 1rem; max-width: 560px; }
+form { display:grid; gap:.5rem; }
+input, select, textarea, button { padding:.5rem .75rem; border:1px solid #e5e7eb; border-radius:8px; }
+button { cursor:pointer; font-weight:600; }

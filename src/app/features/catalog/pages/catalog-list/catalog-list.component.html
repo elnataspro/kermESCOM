@@ -1,0 +1,14 @@
+<div class="container">
+  <h2>Catálogo</h2>
+  <div *ngIf="loading">Cargando...</div>
+  <div class="grid">
+    <a class="card" *ngFor="let p of items" [routerLink]="['/catalog', p.product_id]">
+      <img [src]="p.images?.[0]?.url || 'https://via.placeholder.com/400x260?text=Producto'" alt="">
+      <div class="body">
+        <h3>{{ p.name }}</h3>
+        <p class="price">${{ p.price | number:'1.2-2' }}</p>
+        <small>Disponibles: {{ p.available }}</small>
+      </div>
+    </a>
+  </div>
+</div>
