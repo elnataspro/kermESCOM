@@ -5,9 +5,9 @@ import { AuthStore } from '../auth/auth.store';
 @Injectable({ providedIn: 'root' })
 export class CanOperateGuard implements CanActivate {
   constructor(private auth: AuthStore, private router: Router) {}
+
   canActivate(): boolean {
-    if (!this.auth.user$.value) { this.router.navigate(['/auth/login']); return false; }
-    if (this.auth.canOperate) return true;
-    this.router.navigate(['/vendor/pending']); return false;
+    if (!this.auth.isLoggedIn) { this.router.navigate(['/auth/login']); return false; }
+    return true; // cuando el backend exponga can_operate, aquí se valida
   }
 }

@@ -1,12 +1,12 @@
 <nav class="nav">
   <a routerLink="/catalog">Catálogo</a>
   <span class="spacer"></span>
-  <ng-container *ngIf="auth.user$ | async as u; else guest">
-    <span>Hola, {{u.name}}</span>
+  <ng-container *ngIf="(auth.userId$ | async) as uid; else guest">
+    <span>Hola, ID {{ uid }}</span>
     <a routerLink="/vendor/dashboard">Panel</a>
-    <a routerLink="/vendor/pending" *ngIf="!auth.canOperate">Estado cuenta</a>
     <button (click)="logout()">Salir</button>
   </ng-container>
+
   <ng-template #guest>
     <a routerLink="/auth/login">Entrar</a>
     <a routerLink="/auth/register">Registro</a>

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ProductsFetch, Product } from '../../../../core/services/products.fetch';
+import { ProductsFetch } from '../../../../core/services/products.fetch';
+import { Product } from '../../../../shared/models/product';
 
 @Component({
   selector: 'app-catalog-list',

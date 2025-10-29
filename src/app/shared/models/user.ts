@@ -43,3 +43,17 @@ export interface SignupPayload {
 export interface SignupResponse {
   message: string; // "Signup successful"
 }
+
+export interface SignupPayload {
+  email: string;
+  password: string;
+  name: string;
+  paternal: string;
+  maternal: string;
+  phone: number; // el backend lo quiere numérico
+}
+
+export interface SignupResponse {
+  message: string; // "Signup successful"
+}
+
